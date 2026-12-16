@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutti Frutti México — Helados de Yogurt | Prototipo Editorial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif) + Inter (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration with Tutti Frutti Brand Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        // Paleta inspirada en el logotipo y esencia de Tutti Frutti
+                        tf: {
+                            berry: '#D81B60',      // Magenta / Frambuesa vibrante (acentos primarios)
+                            berryDark: '#AD1457',  // Hover frambuesa
+                            lime: '#7CB342',       // Verde limón / Kiwi fresco (acentos secundarios)
+                            limeLight: '#F1F8E9',  // Fondo sutil verde fresco
+                            mango: '#F59E0B',      // Toque mango / fruta
+                            cream: '#FCF9F6',      // Blanco crema editorial (fondo base)
+                            yogurt: '#FFFFFF',     // Blanco puro para tarjetas
+                            ink: '#1F1B1D',        // Carbón cálido para máxima legibilidad
+                            muted: '#6B6266',      // Gris cálido para subtítulos
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes sutiles para animaciones y estética editorial */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(31,27,29,0.35) 0%, rgba(31,27,29,0.55) 100%);
+        }
+        .card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(216, 27, 96, 0.12);
+        }
+        /* Transición suave entre páginas simuladas */
+        .page-view {
+            animation: fadeInPage 0.35s ease;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link-active {
+            color: #D81B60;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-tf-cream text-tf-ink antialiased selection:bg-tf-berry selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER / NAVEGACIÓN ==================== -->
+    <header class="sticky top-0 z-50 bg-tf-cream/90 backdrop-blur-md border-b border-tf-ink/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Tipográfico + Símbolo Swirl/Hoja inspirado en Tutti Frutti -->
+            <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-full bg-tf-berry flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Icono estilizado de swirl de yogurt con hoja -->
+                        <path d="M12 3c2.5 0 4.5 1.8 4.5 4 0 2.5-2.5 3.5-4.5 3.5s-4.5 1-4.5 3.5c0 2.2 2 4 4.5 4"/>
+                        <path d="M16.5 4.5c1.5-1.5 3.5-1.5 4.5-1-0.5 2-1.5 3.5-3.5 4" stroke="#C5E1A5" stroke-width="2.2"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif font-bold text-xl tracking-tight text-tf-berry">tutti frutti</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] font-semibold text-tf-lime mt-0.5">frozen yogurt</span>
+                </div>
+            </a>
+
+            <!-- Menú Desktop (Estructura multipágina estilo MYKA) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-tf-ink/80">
+                <a href="#inicio" data-nav="inicio" onclick="navigateTo('inicio'); return false;" class="nav-link hover:text-tf-berry transition-colors">Inicio</a>
+                <a href="#nosotros" data-nav="nosotros" onclick="navigateTo('nosotros'); return false;" class="nav-link hover:text-tf-berry transition-colors">Nosotros</a>
+                <a href="#productos" data-nav="productos" onclick="navigateTo('productos'); return false;" class="nav-link hover:text-tf-berry transition-colors">Productos</a>
+                <a href="#tiendas" data-nav="tiendas" onclick="navigateTo('tiendas'); return false;" class="nav-link hover:text-tf-berry transition-colors">Tiendas</a>
+                <a href="#franquicias" data-nav="franquicias" onclick="navigateTo('franquicias'); return false;" class="nav-link hover:text-tf-berry transition-colors">Franquicias</a>
+                <a href="#contacto" data-nav="contacto" onclick="navigateTo('contacto'); return false;" class="nav-link hover:text-tf-berry transition-colors">Contacto</a>
+            </nav>
+
+            <!-- CTA Derecho + Botón Menú Móvil -->
+            <div class="flex items-center gap-3">
+                <button onclick="navigateTo('franquicias')" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-tf-berry text-white text-sm font-medium hover:bg-tf-berryDark transition-all shadow-sm">
+                    Obtén tu franquicia
+                </button>
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-full hover:bg-tf-ink/5 text-tf-ink">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-tf-ink/10 px-4 py-5 space-y-3">
+            <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Inicio</a>
+            <a href="#nosotros" onclick="navigateTo('nosotros'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Nosotros</a>
+            <a href="#productos" onclick="navigateTo('productos'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Productos</a>
+            <a href="#tiendas" onclick="navigateTo('tiendas'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Tiendas</a>
+            <a href="#franquicias" onclick="navigateTo('franquicias'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Franquicias</a>
+            <a href="#contacto" onclick="navigateTo('contacto'); return false;" class="block py-2 text-base font-medium text-tf-ink hover:text-tf-berry">Contacto</a>
+            <button onclick="navigateTo('franquicias')" class="mt-2 block w-full text-center py-3 rounded-full bg-tf-berry text-white font-medium">Obtén tu franquicia</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS -->
+    <main class="flex-1">
+
+        <!-- ==================== PÁGINA 1: INICIO (/) ==================== -->
+        <div id="page-inicio" class="page-view">
+            <!-- Hero Principal -->
+            <section class="relative min-h-[82vh] flex items-center justify-center overflow-hidden">
+                <img 
+                    src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=1800&q=85" 
+                    alt="Helado de yogurt Tutti Frutti con fruta fresca"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1800x1000/D81B60/FFFFFF?text=Tutti+Frutti+Frozen+Yogurt';"
+                    class="absolute inset-0 w-full h-full object-cover object-center"
+                />
+                <div class="hero-overlay absolute inset-0"></div>
+
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs uppercase tracking-[0.2em] font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-tf-lime"></span>
+                        Helados de Yogurt · Desde 2010 en México
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+                        Swirl it, Top it, <br class="hidden sm:inline" />
+                        <span class="italic font-medium text-[#FCE4EC]">Spoon it.</span>
+                    </h1>
+                    <p class="text-base sm:text-xl text-white/90 font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                        El mejor sabor del helado de yogurt, 0% grasa, 100% natural y hecho en México — al alcance de todos.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="navigateTo('productos')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-tf-berry text-white font-semibold hover:bg-tf-berryDark transition-all shadow-lg">
+                            Explorar sabores
+                        </button>
+                        <button onclick="navigateTo('franquicias')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/95 text-tf-ink font-semibold hover:bg-white transition-all shadow-lg">
+                            Conoce la franquicia
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Esencia de Marca & Métricas -->
+            <section class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <div class="lg:col-span-6 relative">
+                        <div class="rounded-4xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Helado de yogurt cremoso natural"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/F1F8E9/7CB342?text=100%25+Natural';"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-3xl p-5 shadow-xl border border-tf-ink/5 max-w-[200px]">
+                            <div class="flex items-center gap-2 text-tf-lime font-bold text-sm mb-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                Hecho en México
+                            </div>
+                            <p class="text-xs text-tf-muted leading-snug">Producción local de nuestras bases y sabores desde 2019.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-lime">Nuestra Historia</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tf-ink mt-3 mb-6 leading-tight">
+                            Calidad internacional, <span class="text-tf-berry italic">fabricada en México</span>
+                        </h2>
+                        <p class="text-tf-muted text-base sm:text-lg leading-relaxed mb-5">
+                            En Tutti Frutti iniciamos operaciones en México en 2010 y, desde 2019, producimos el 100% de nuestras bases y productos localmente. Esto nos permite ofrecer un helado cremoso, bajo en calorías y de calidad exclusiva a un precio accesible.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 py-8 border-y border-tf-ink/10 mb-8">
+                            <div>
+                                <div class="font-serif text-3xl sm:text-4xl font-bold text-tf-berry">780+</div>
+                                <div class="text-xs sm:text-sm text-tf-muted mt-1">Tiendas en el mundo</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-3xl sm:text-4xl font-bold text-tf-ink">47</div>
+                                <div class="text-xs sm:text-sm text-tf-muted mt-1">Países</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-3xl sm:text-4xl font-bold text-tf-lime">42+</div>
+                                <div class="text-xs sm:text-sm text-tf-muted mt-1">Sabores disponibles</div>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('nosotros')" class="inline-flex items-center gap-2 text-sm font-semibold text-tf-berry hover:text-tf-berryDark group">
+                            Conoce nuestra historia completa
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vista Previa Productos -->
+            <section class="py-20 lg:py-28 bg-white border-y border-tf-ink/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-berry">El Producto</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tf-ink mt-3 mb-4">
+                            Todo lo que necesitas es un helado
+                        </h2>
+                        <p class="text-tf-muted text-base sm:text-lg">
+                            Pídelo en autoservicio por peso (ticket promedio de <strong class="text-tf-ink">$70 a $80 MXN</strong> por 150 g) o servido por pieza a <strong class="text-tf-ink">$65 MXN</strong>.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                        <article class="card-hover bg-tf-cream rounded-3xl overflow-hidden border border-tf-ink/5 flex flex-col cursor-pointer" onclick="navigateTo('productos')">
+                            <div class="aspect-[4/3] overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Helados de Yogurt" onerror="this.onerror=null; this.src='https://placehold.co/600x450/FCE4EC/D81B60?text=Helados';" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 flex-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-tf-berry mb-2 block">0% Grasa · Natural</span>
+                                <h3 class="font-serif text-xl font-bold text-tf-ink mb-2">Helados de Yogurt</h3>
+                                <p class="text-sm text-tf-muted leading-relaxed">Más de 42 sabores en rotación constante: Blueberry, Mango, Taro, Lychee, Carbón Activado y más.</p>
+                            </div>
+                        </article>
+                        <article class="card-hover bg-tf-cream rounded-3xl overflow-hidden border border-tf-ink/5 flex flex-col cursor-pointer" onclick="navigateTo('productos')">
+                            <div class="aspect-[4/3] overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=600&q=80" alt="Toppings Frescos" onerror="this.onerror=null; this.src='https://placehold.co/600x450/F1F8E9/7CB342?text=Toppings';" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 flex-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-tf-lime mb-2 block">Personalizable</span>
+                                <h3 class="font-serif text-xl font-bold text-tf-ink mb-2">Toppings</h3>
+                                <p class="text-sm text-tf-muted leading-relaxed">Fruta natural, granillos, dulces, cereales, coberturas y perlas explosivas para combinar a tu gusto.</p>
+                            </div>
+                        </article>
+                        <article class="card-hover bg-tf-cream rounded-3xl overflow-hidden border border-tf-ink/5 flex flex-col cursor-pointer" onclick="navigateTo('productos')">
+                            <div class="aspect-[4/3] overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=600&q=80" alt="Paletas Tutti Frutti" onerror="this.onerror=null; this.src='https://placehold.co/600x450/FFF8E1/F59E0B?text=Paletas';" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 flex-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-tf-mango mb-2 block">Política Cero Merma</span>
+                                <h3 class="font-serif text-xl font-bold text-tf-ink mb-2">Paletas</h3>
+                                <p class="text-sm text-tf-muted leading-relaxed">Transformamos el lácteo próximo a vencer en paletas con un año de vida sin desperdicio.</p>
+                            </div>
+                        </article>
+                        <article class="card-hover bg-tf-cream rounded-3xl overflow-hidden border border-tf-ink/5 flex flex-col cursor-pointer" onclick="navigateTo('productos')">
+                            <div class="aspect-[4/3] overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80" alt="Waffles, Crepas y Bebidas" onerror="this.onerror=null; this.src='https://placehold.co/600x450/FCE4EC/D81B60?text=Waffles+y+Bebidas';" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-6 flex-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-tf-berry mb-2 block">Para acompañar</span>
+                                <h3 class="font-serif text-xl font-bold text-tf-ink mb-2">Waffles, Crepas y Bebidas</h3>
+                                <p class="text-sm text-tf-muted leading-relaxed">Chamoyadas, sodas italianas con perlas explosivas, smoothies y café con helado.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button onclick="navigateTo('productos')" class="inline-flex items-center px-8 py-3.5 rounded-full border-2 border-tf-berry text-tf-berry font-semibold hover:bg-tf-berry hover:text-white transition-all">
+                            Ver menú completo
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloque Tiendas (Resumen) -->
+            <section class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-tf-limeLight rounded-4xl p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-tf-lime/20">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-lime">Nuestras Tiendas</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-tf-ink mt-3 mb-5">
+                            Encuentra tu Tutti Frutti más cercano
+                        </h2>
+                        <p class="text-tf-muted text-base sm:text-lg leading-relaxed mb-6">
+                            Con presencia en plazas comerciales y calles de alto tráfico peatonal en ciudades y municipios de México.
+                        </p>
+                        <button onclick="navigateTo('tiendas')" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-tf-lime text-white font-semibold hover:opacity-90 transition-all shadow-md">
+                            Explorar todas las tiendas →
+                        </button>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-sm bg-white rounded-3xl p-8 shadow-sm border border-tf-lime/15 text-center">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-tf-limeLight flex items-center justify-center mb-4 text-tf-lime">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-tf-ink mb-2">17+ Sucursales</h3>
+                            <p class="text-sm text-tf-muted">Próximas aperturas: Terminal 1 y 2 del AICM e Hidalgo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloque Franquicias (Resumen) -->
+            <section class="py-20 lg:py-24 bg-tf-ink text-white relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-[#F48FB1]">Franquicias</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-5 leading-tight">
+                        Un negocio familiar, sencillo de operar y <span class="italic text-[#C5E1A5]">sin regalías</span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto my-10">
+                        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+                            <div class="font-serif text-2xl font-bold">$750k – $800k</div>
+                            <div class="text-xs text-white/70 mt-1">Inversión total modelo base</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+                            <div class="font-serif text-2xl font-bold text-[#C5E1A5]">$0 MXN</div>
+                            <div class="text-xs text-white/70 mt-1">Regalías mensuales</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+                            <div class="font-serif text-2xl font-bold text-[#F48FB1]">12 a 18 meses</div>
+                            <div class="text-xs text-white/70 mt-1">Recuperación estimada</div>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('franquicias')" class="inline-flex items-center px-9 py-4 rounded-full bg-tf-berry text-white font-semibold hover:bg-tf-berryDark transition-all shadow-xl">
+                        Conocer modelo de franquicia
+                    </button>
+                </div>
+            </section>
+
+            <!-- Reconocimientos -->
+            <section class="py-16 lg:py-20 bg-white border-b border-tf-ink/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-muted">Reconocimientos y Avales</span>
+                    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                        <div class="px-6 py-4">
+                            <div class="font-serif text-xl font-bold text-tf-ink">Organización de las Naciones Unidas (ONU)</div>
+                            <p class="text-xs text-tf-muted mt-1">Premio internacional <em>"The Global Health Food of the Year"</em></p>
+                        </div>
+                        <div class="px-6 py-4 md:border-x border-tf-ink/10">
+                            <div class="font-serif text-xl font-bold text-tf-ink">Secretaría de Economía</div>
+                            <p class="text-xs text-tf-muted mt-1"><em>Galardón PyME</em> como la Franquicia más Innovadora en México</p>
+                        </div>
+                        <div class="px-6 py-4">
+                            <div class="font-serif text-xl font-bold text-tf-ink">Asociación Mexicana de Franquicias</div>
+                            <p class="text-xs text-tf-muted mt-1">Presencia y respaldo dentro del sector franquicia (AMF)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PÁGINA 2: NOSOTROS (/nosotros) ==================== -->
+        <div id="page-nosotros" class="page-view hidden">
+            <section class="py-20 bg-white border-b border-tf-ink/5">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-lime">Nosotros</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-tf-ink mt-3 mb-6">
+                        Nuestra Historia y <span class="text-tf-berry italic">Filosofía</span>
+                    </h1>
+                    <p class="text-tf-muted text-lg leading-relaxed">
+                        Más de una década llevando el mejor sabor del helado de yogurt natural a las familias mexicanas.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-4xl overflow-hidden shadow-lg aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=80" alt="Calidad Tutti Frutti" onerror="this.onerror=null; this.src='https://placehold.co/800x600/FCE4EC/D81B60?text=Desde+2010';" class="w-full h-full object-cover"/>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-widest font-bold text-tf-berry">Origen en México</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-5">De 2010 a la fabricación 100% local</h2>
+                        <p class="text-tf-muted leading-relaxed mb-4">
+                            Iniciamos operaciones en México en 2010 con una marca internacional presente en 47 países y más de 780 tiendas. En 2019, bajo una sola dirección en México, dimos el paso decisivo de <strong>fabricar el 100% de nuestros productos y bases localmente</strong>.
+                        </p>
+                        <p class="text-tf-muted leading-relaxed">
+                            Esto nos permitió eliminar costos de importación, apoyar a la industria mexicana y reducir drásticamente tanto el precio al consumidor como el costo de instalación de cada tienda — que pasó de 2 millones de pesos a un modelo accesible desde $750,000 MXN.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Pilares de Calidad -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl border border-tf-ink/5 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FCE4EC] text-tf-berry flex items-center justify-center font-bold text-lg mb-5">0%</div>
+                        <h3 class="font-serif text-xl font-bold mb-2">0% Grasa, 100% Natural</h3>
+                        <p class="text-sm text-tf-muted leading-relaxed">Base exclusiva para uso de Tutti Frutti, baja en calorías y con una textura más cremosa.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl border border-tf-ink/5 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-tf-limeLight text-tf-lime flex items-center justify-center font-bold text-lg mb-5">★</div>
+                        <h3 class="font-serif text-xl font-bold mb-2">Autoservicio Único</h3>
+                        <p class="text-sm text-tf-muted leading-relaxed">El cliente elige sus sabores y toppings, o pide su helado preparado por pieza a precio fijo de $65 MXN.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl border border-tf-ink/5 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FFF8E1] text-tf-mango flex items-center justify-center font-bold text-lg mb-5">♻</div>
+                        <h3 class="font-serif text-xl font-bold mb-2">Política Cero Merma</h3>
+                        <p class="text-sm text-tf-muted leading-relaxed">Ante la caducidad de 6 días del lácteo fresco, lo transformamos en deliciosas paletas con un año de vida.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PÁGINA 3: PRODUCTOS (/productos) ==================== -->
+        <div id="page-productos" class="page-view hidden">
+            <section class="py-20 bg-white border-b border-tf-ink/5">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-berry">Carta Digital</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-tf-ink mt-3 mb-5">
+                        Nuestras <span class="italic text-tf-berry">Creaciones</span>
+                    </h1>
+                    <p class="text-tf-muted text-lg">
+                        Ticket promedio: <strong class="text-tf-ink">$70–$80 MXN</strong> (150 g por peso) o <strong class="text-tf-ink">$65 MXN</strong> por pieza.
+                    </p>
+                    <!-- Filtros de Categoría -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+                        <button onclick="filterProducts('all', this)" class="prod-filter px-5 py-2 rounded-full bg-tf-berry text-white text-sm font-medium transition-all">Todos</button>
+                        <button onclick="filterProducts('helados', this)" class="prod-filter px-5 py-2 rounded-full bg-tf-cream text-tf-ink text-sm font-medium hover:bg-tf-berry/10 transition-all">Helados</button>
+                        <button onclick="filterProducts('toppings', this)" class="prod-filter px-5 py-2 rounded-full bg-tf-cream text-tf-ink text-sm font-medium hover:bg-tf-berry/10 transition-all">Toppings</button>
+                        <button onclick="filterProducts('especialidades', this)" class="prod-filter px-5 py-2 rounded-full bg-tf-cream text-tf-ink text-sm font-medium hover:bg-tf-berry/10 transition-all">Waffles, Crepas y Paletas</button>
+                        <button onclick="filterProducts('bebidas', this)" class="prod-filter px-5 py-2 rounded-full bg-tf-cream text-tf-ink text-sm font-medium hover:bg-tf-berry/10 transition-all">Bebidas</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Helados -->
+                    <div data-category="helados" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Helados de Yogurt" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FCE4EC/D81B60?text=Helados';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-berry">Helados · +42 Sabores</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Sabores en rotación</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Blueberry, Mango, Taro, Lychee, Carbón Activado, Kiwi, Manzana Verde, Fresa, Chocolate, Vainilla, Frambuesa y más. Pídelo en vaso, waffle bowl o cono.</p>
+                        </div>
+                    </div>
+                    <!-- Toppings -->
+                    <div data-category="toppings" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=600&q=80" alt="Fruta y Toppings" onerror="this.onerror=null; this.src='https://placehold.co/600x400/F1F8E9/7CB342?text=Toppings';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-lime">Toppings</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Fruta Natural y Crujientes</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Mango, fresa, kiwi, lychee y cereza. Cereales (Froot Loops, granola, Zucaritas, Choco Krispis), dulces (Panditas, Chocoretas, Krankys, Miguelito), coberturas y perlas explosivas.</p>
+                        </div>
+                    </div>
+                    <!-- Paletas -->
+                    <div data-category="especialidades" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?auto=format&fit=crop&w=600&q=80" alt="Paletas" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FFF8E1/F59E0B?text=Paletas';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-mango">Cero Merma</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Paletas Artesanales</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Variedad de yogurt, leche y agua disponibles en cada sucursal. Elaboradas aprovechando al máximo la frescura del lácteo.</p>
+                        </div>
+                    </div>
+                    <!-- Waffles y Crepas -->
+                    <div data-category="especialidades" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80" alt="Waffles y Crepas" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FCE4EC/D81B60?text=Waffles+y+Crepas';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-berry">Especialidades</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Waffles, Crepas y Galletas</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Pide tu waffle o crepa y agrega el helado y toppings que quieras. También disfruta nuestros sándwiches de helado entre galletas Canelitas o Chocochip.</p>
+                        </div>
+                    </div>
+                    <!-- Bebidas -->
+                    <div data-category="bebidas" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Bebidas Tutti Frutti" onerror="this.onerror=null; this.src='https://placehold.co/600x400/F1F8E9/7CB342?text=Bebidas';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-lime">Refrescantes</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Chamoyadas y Sodas</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Chamoyada de helado de mango con chamoy y toppings. Sodas italianas (blueberry, mango lychee, fresa, manzana verde) con perlas explosivas.</p>
+                        </div>
+                    </div>
+                    <!-- Café y Smoothies -->
+                    <div data-category="bebidas" class="prod-card bg-white rounded-3xl overflow-hidden border border-tf-ink/5 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Café y Smoothies" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FFF8E1/F59E0B?text=Cafe+y+Smoothies';" class="w-full h-52 object-cover"/>
+                        <div class="p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-tf-mango">Bebidas</span>
+                            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Smoothies y Café</h3>
+                            <p class="text-sm text-tf-muted leading-relaxed">Convierte tu sabor de helado favorito en un smoothie refrescante o dale un giro original a un café tradicional con helado Tutti Frutti.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PÁGINA 4: TIENDAS (/tiendas) ==================== -->
+        <div id="page-tiendas" class="page-view hidden">
+            <section class="py-20 bg-tf-limeLight border-b border-tf-lime/20">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-lime">Localizador de Sucursales</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-tf-ink mt-3 mb-5">
+                        Encuentra tu <span class="text-tf-berry italic">Tutti Frutti</span>
+                    </h1>
+                    <p class="text-tf-muted text-lg mb-8">Busca por ciudad, estado o plaza comercial.</p>
+                    <div class="max-w-xl mx-auto relative">
+                        <input 
+                            id="store-search" 
+                            type="text" 
+                            oninput="renderStores(this.value)"
+                            placeholder="Ej. Jalisco, Cancún, CDMX, Hidalgo, Oaxaca..." 
+                            class="w-full px-6 py-4 rounded-full bg-white border border-tf-ink/10 shadow-sm focus:outline-none focus:ring-2 focus:ring-tf-berry text-sm"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="stores-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Se llena dinámicamente con JS usando las 17 sucursales reales de tuttifrutti.com.mx -->
+                </div>
+
+                <!-- Próximas Aperturas -->
+                <div class="mt-16 bg-white rounded-3xl p-8 border border-tf-ink/5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="w-2.5 h-2.5 rounded-full bg-tf-berry animate-pulse"></span>
+                        <h2 class="font-serif text-2xl font-bold text-tf-ink">Próximas Aperturas</h2>
+                    </div>
+                    <p class="text-sm text-tf-muted mb-5">Nuevas ubicaciones confirmadas en el sitio y en la entrevista:</p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Terminal 1, AICM</span>
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Terminal 2, AICM</span>
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Condesa, CDMX</span>
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Zapopan, Jal.</span>
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Monterrey, N.L.</span>
+                        <span class="px-4 py-2 rounded-full bg-tf-cream text-xs font-medium text-tf-ink border border-tf-ink/10">Mérida, Yuc.</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PÁGINA 5: FRANQUICIAS (/franquicias) ==================== -->
+        <div id="page-franquicias" class="page-view hidden">
+            <section class="py-20 bg-tf-ink text-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-[#F48FB1]">Modelo de Franquicia</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-3 mb-6 leading-tight">
+                        Invierte en un negocio <span class="italic text-[#C5E1A5]">familiar y sin regalías</span>
+                    </h1>
+                    <p class="text-white/80 text-lg leading-relaxed">
+                        Sin letras chiquitas ni cobro de publicidad. Nuestro negocio se sustenta en la venta de insumos exclusivos; el 100% de la utilidad de tu tienda es para ti.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cifras Reales -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <div class="bg-white rounded-3xl p-8 border border-tf-ink/5 shadow-sm text-center">
+                        <div class="text-xs uppercase tracking-widest text-tf-muted mb-2">Cuota Inicial Vitalicia</div>
+                        <div class="font-serif text-3xl font-bold text-tf-berry mb-2">$300,000 + IVA</div>
+                        <p class="text-xs text-tf-muted">Pago único de por vida con facilidad de cambio de ubicación.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-tf-ink/5 shadow-sm text-center">
+                        <div class="text-xs uppercase tracking-widest text-tf-muted mb-2">Inversión Total Estimada</div>
+                        <div class="font-serif text-3xl font-bold text-tf-ink mb-2">$750k – $800k MXN</div>
+                        <p class="text-xs text-tf-muted">Incluye tienda modelo base y cuota de franquicia.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-tf-ink/5 shadow-sm text-center">
+                        <div class="text-xs uppercase tracking-widest text-tf-muted mb-2">Retorno Estimado</div>
+                        <div class="font-serif text-3xl font-bold text-tf-lime mb-2">12 a 18 meses</div>
+                        <p class="text-xs text-tf-muted">Establecido bajo contrato en ubicaciones de alto tráfico peatonal.</p>
+                    </div>
+                </div>
+
+                <!-- Dos columnas: Beneficios + Formulario -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-6 space-y-6">
+                        <h2 class="font-serif text-3xl font-bold text-tf-ink">¿Por qué elegir Tutti Frutti?</h2>
+                        <ul class="space-y-4 text-sm text-tf-muted">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-tf-limeLight text-tf-lime flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong class="text-tf-ink">$0 regalías y $0 cuotas de publicidad:</strong> Todas las ganancias de cada sucursal pertenecen al operador.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-tf-limeLight text-tf-lime flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong class="text-tf-ink">Flexibilidad de proveedores y arquitectura:</strong> Contacto directo con proveedores recomendados y libertad de contratar tu propio arquitecto.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-tf-limeLight text-tf-lime flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong class="text-tf-ink">Política de cero merma:</strong> Capacitación para transformar el producto lácteo próximo a vencer en paletas de un año de vida.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-tf-limeLight text-tf-lime flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong class="text-tf-ink">Perfil ideal:</strong> Negocio de operación familiar, fácil de manejar, enfocado en alta afluencia peatonal en plazas o a pie de calle.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-8 border border-tf-ink/5 shadow-lg">
+                        <h3 class="font-serif text-2xl font-bold text-tf-ink mb-2">Solicita informes</h3>
+                        <p class="text-sm text-tf-muted mb-6">Cuéntanos en qué ciudad te interesa abrir tu Tutti Frutti.</p>
+                        <form onsubmit="handleFranchiseForm(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-tf-ink mb-1">Nombre completo</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="Tu nombre"/>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-tf-ink mb-1">Correo electrónico</label>
+                                    <input type="email" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="correo@ejemplo.com"/>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-tf-ink mb-1">WhatsApp / Teléfono</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="10 dígitos"/>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-tf-ink mb-1">Ciudad y estado de interés</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="Ej. Querétaro, Qro."/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-tf-ink mb-1">Capital disponible para inversión</label>
+                                <select required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry">
+                                    <option value="">Selecciona un rango</option>
+                                    <option value="750-800">$750,000 a $800,000 MXN (Tienda modelo)</option>
+                                    <option value="800+">Más de $800,000 MXN</option>
+                                    <option value="buscando">Aún estoy reuniendo el capital</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-tf-berry text-white font-semibold hover:bg-tf-berryDark transition-colors shadow-md">
+                                Enviar solicitud
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PÁGINA 6: CONTACTO (/contacto) ==================== -->
+        <div id="page-contacto" class="page-view hidden">
+            <section class="py-20 bg-white border-b border-tf-ink/5">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <span class="text-xs uppercase tracking-[0.22em] font-bold text-tf-berry">Contacto</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-tf-ink mt-3 mb-5">
+                        Estamos para <span class="italic text-tf-lime">escucharte</span>
+                    </h1>
+                    <p class="text-tf-muted text-lg">Horario de atención: Lunes a viernes de 8:00 a 20:00 h.</p>
+                </div>
+            </section>
+
+            <section class="py-16 max-w-3xl mx-auto px-4 sm:px-6">
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-tf-ink/5 shadow-sm">
+                    <form onsubmit="handleContactForm(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-tf-ink mb-1">Nombre</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="Tu nombre"/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-tf-ink mb-1">Correo electrónico</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="correo@ejemplo.com"/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-tf-ink mb-1">Asunto</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry">
+                                <option>Atención a clientes / Sucursales</option>
+                                <option>Prensa y colaboraciones</option>
+                                <option>Proveedores</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-tf-ink mb-1">Mensaje</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-tf-cream border border-tf-ink/10 text-sm focus:outline-none focus:ring-2 focus:ring-tf-berry" placeholder="Escribe tu mensaje aquí..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-tf-ink text-white font-semibold hover:bg-tf-berry transition-colors">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER GLOBAL ==================== -->
+    <footer class="bg-tf-cream pt-16 pb-10 border-t border-tf-ink/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-tf-ink/10">
+                <div>
+                    <span class="font-serif font-bold text-2xl text-tf-berry">tutti frutti</span>
+                    <p class="text-sm text-tf-muted leading-relaxed mt-3">
+                        Helados de yogurt 0% grasa, 100% naturales. Fabricados en México desde 2019.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-tf-ink mb-4">Explora</h4>
+                    <ul class="space-y-2.5 text-sm text-tf-muted">
+                        <li><a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-tf-berry transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" onclick="navigateTo('nosotros'); return false;" class="hover:text-tf-berry transition-colors">Nosotros</a></li>
+                        <li><a href="#productos" onclick="navigateTo('productos'); return false;" class="hover:text-tf-berry transition-colors">Productos</a></li>
+                        <li><a href="#tiendas" onclick="navigateTo('tiendas'); return false;" class="hover:text-tf-berry transition-colors">Tiendas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-tf-ink mb-4">Negocios</h4>
+                    <ul class="space-y-2.5 text-sm text-tf-muted">
+                        <li><a href="#franquicias" onclick="navigateTo('franquicias'); return false;" class="hover:text-tf-berry transition-colors">Franquicias</a></li>
+                        <li><a href="#contacto" onclick="navigateTo('contacto'); return false;" class="hover:text-tf-berry transition-colors">Contacto</a></li>
+                        <li><a href="#" onclick="showMessage('Aviso de Privacidad', 'Aquí se mostrará el documento legal completo de Aviso de Privacidad de Tutti Frutti México.'); return false;" class="hover:text-tf-berry transition-colors">Aviso de Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-tf-ink mb-4">Atención y Redes</h4>
+                    <p class="text-sm text-tf-muted mb-4">Lunes a viernes de 8:00 a 20:00 h.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white border border-tf-ink/10 flex items-center justify-center text-tf-ink hover:bg-tf-berry hover:text-white transition-colors text-xs font-bold">FB</a>
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white border border-tf-ink/10 flex items-center justify-center text-tf-ink hover:bg-tf-berry hover:text-white transition-colors text-xs font-bold">IG</a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white border border-tf-ink/10 flex items-center justify-center text-tf-ink hover:bg-tf-berry hover:text-white transition-colors text-xs font-bold">YT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-tf-muted gap-4">
+                <p>© 2026 Tutti Frutti México. Todos los derechos reservados.</p>
+                <p>Simulación multipágina interactiva basada en datos reales.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Mensaje Personalizado (Sin alert()) -->
+    <div id="message-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-tf-ink/60 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-tf-ink/10 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-tf-limeLight text-tf-lime flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-tf-ink mb-2"></h3>
+            <p id="modal-body" class="text-sm text-tf-muted leading-relaxed mb-6"></p>
+            <button onclick="closeMessage()" class="w-full py-3 rounded-full bg-tf-berry text-white font-semibold hover:bg-tf-berryDark transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript para navegación multipágina, filtros y buscador de tiendas -->
+    <script>
+        // Datos reales de las 17 sucursales extraídas de tuttifrutti.com.mx
+        const storesData = [
+            { city: "San Luis Potosí", address: "Av. Ejército Mexicano #510, Col. Altavista. Cd Valles, SLP.", hours: "Lun–Dom 12 pm – 8:30 pm" },
+            { city: "Atotonilco el Alto, Jalisco", address: "Allende #43, Col. Centro. Atotonilco El Alto, Jal.", hours: "Lun–Dom 12 pm – 9 pm" },
+            { city: "Ciudad Azteca, Edo. Mex.", address: "Calle Cuautitlán Mz #413 Lt 29 Local 2. Ecatepec de Morelos.", hours: "Jue–Mar 11:30 am – 8 pm" },
+            { city: "Reynosa, Tamaulipas", address: "Plaza Puerta Grande, Blvd. Puerta del Sol, Isla J-7, PB.", hours: "Lun–Dom 12 pm – 8:30 pm" },
+            { city: "Tesistán, Jalisco", address: "C. Hidalgo 177-B, Col. San Francisco, Tesistán, Jal.", hours: "Lun–Dom 10 am – 9 pm" },
+            { city: "Tepatitlán, Jalisco", address: "Punto La Gloria, Av. Manuel Gómez Morín Sur #325.", hours: "Lun–Vie 12–8 pm | Sáb–Dom 12–9 pm" },
+            { city: "Apan, Hidalgo", address: "Av. Guerrero Sur 7-B, Col. Centro, Apan, Hgo.", hours: "Lun–Dom 12 pm – 8:30 pm" },
+            { city: "Hermosillo, Sonora", address: "Blvd Morelos #204, Col. Jesús García. Hermosillo, Son.", hours: "Lun–Dom 10 am – 8 pm" },
+            { city: "Cancún, Quintana Roo", address: "Plaza Huayagol, Huayacán, Col. SM313, Cancún, Q.Roo.", hours: "Lun–Dom 3:00 pm – 9:30 pm" },
+            { city: "Cuautitlán Izcalli, Edo. Mex.", address: "Plaza Luna Parc, Nivel 2, Local 211-A.", hours: "Lun–Dom 11 am – 9 pm" },
+            { city: "Huajuapan de León, Oaxaca", address: "Plaza Tikuva, Local 6, PB, Calle Antonio de León #17.", hours: "Lun–Dom 11 am – 8:30 pm" },
+            { city: "Xalapa, Veracruz", address: "Plaza El Juguete, Carretera Xalapa-Veracruz km 5+000.", hours: "Lun–Dom 11 am – 9 pm" },
+            { city: "Aguascalientes", address: "Plaza Distrito Sur, Av. Siglo XXI #4103, local C-09, PB.", hours: "Lun–Dom 12 pm – 9 pm" },
+            { city: "San José Insurgentes, CDMX", address: "C. Rodrigo Cifuentes #44-A, Benito Juárez, CDMX.", hours: "Lun–Sáb 1 pm – 8 pm" },
+            { city: "Texcoco, Edo. Mex.", address: "Plaza Araukaria, C. Nicolás Romero #3, La Conchita.", hours: "Lun–Dom 12 pm – 9 pm" },
+            { city: "Orizaba, Veracruz", address: "Plaza Cerritos, Poniente 32, 1507, local 6, Col. San Juan Bautista.", hours: "Lun–Dom 11 am – 9 pm" },
+            { city: "Altamira, Tamaulipas", address: "Blvd. Allende 17, Zona Centro, Altamira, Tamps.", hours: "Lun–Sáb 11–9 pm | Dom 11–8 pm" }
+        ];
+
+        // Navegación entre páginas simuladas
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            // Actualizar estado activo en menú
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('nav-link-active', link.dataset.nav === pageId);
+            });
+            // Cerrar menú móvil y subir al inicio de la página
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Renderizar sucursales con buscador
+        function renderStores(query = '') {
+            const container = document.getElementById('stores-list');
+            if (!container) return;
+            const q = query.toLowerCase().trim();
+            const filtered = storesData.filter(s => 
+                s.city.toLowerCase().includes(q) || s.address.toLowerCase().includes(q)
+            );
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-tf-muted">No se encontraron sucursales para "${query}".</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(s => `
+                <div class="bg-white rounded-3xl p-6 border border-tf-ink/5 shadow-sm hover:border-tf-berry/30 transition-colors">
+                    <h3 class="font-serif text-lg font-bold text-tf-ink mb-2">${s.city}</h3>
+                    <p class="text-sm text-tf-muted mb-3 leading-relaxed">${s.address}</p>
+                    <div class="text-xs font-medium text-tf-lime bg-tf-limeLight inline-block px-3 py-1 rounded-full">${s.hours}</div>
+                </div>
+            `).join('');
+        }
+
+        // Filtrado de productos
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.prod-filter').forEach(b => {
+                b.classList.remove('bg-tf-berry', 'text-white');
+                b.classList.add('bg-tf-cream', 'text-tf-ink');
+            });
+            btn.classList.add('bg-tf-berry', 'text-white');
+            btn.classList.remove('bg-tf-cream', 'text-tf-ink');
+
+            document.querySelectorAll('.prod-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Formularios simulados
+        function handleFranchiseForm(e) {
+            e.preventDefault();
+            showMessage('¡Solicitud recibida!', 'En la versión final, estos datos llegarán directamente al correo o CRM del equipo de Franquicias de Tutti Frutti para dar seguimiento.');
+            e.target.reset();
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            showMessage('¡Mensaje enviado!', 'Gracias por escribir a Tutti Frutti. En la versión final, el equipo responderá en el horario de lunes a viernes de 8:00 a 20:00 h.');
+            e.target.reset();
+        }
+
+        // Menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        // Modal de mensajes
+        function showMessage(title, body) {
+            const modal = document.getElementById('message-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeMessage() {
+            const modal = document.getElementById('message-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStores();
+            navigateTo('inicio');
+        });
+    </script>
+</body>
+</html>
